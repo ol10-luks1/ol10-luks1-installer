@@ -1,0 +1,35 @@
+name: Build custom ISO
+on:
+  workflow_dispatch:
+    inputs:
+      release_label:
+        description: Pinned OL10 update label recorded in config/release.env
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Full DVDs can exceed GitHub Actions artifact limits. Configure approved external
+    # artifact storage before enabling publication for this job.
+    runs-on: ubuntu-latest
+    environment: iso-release
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require pinned release configuration
+        run: |
+          test -f config/release.env
+          grep -Eq '^SOURCE_ISO_SHA256=[0-9a-f]{64}$' config/release.env
+      - name: Install remaster tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso squashfs-tools libguestfs-tools shellcheck
+      - name: Build and verify
+        run: |
+          make remaster
+          make verify
+      - name: Record publication requirement
+        run: |
+          echo 'Full-DVD publication is intentionally manual until approved external artifact storage and signed-release publishing are configured.'

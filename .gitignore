@@ -1,0 +1,14 @@
+# Build inputs and artifacts
+build/*
+!build/.gitkeep
+*.iso
+*.iso.sha256
+*.img
+*.qcow2
+*.log
+
+# Local configuration
+config/release.env
+
+# Test output
+artifacts/

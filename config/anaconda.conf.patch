@@ -1,0 +1,5 @@
+--- anaconda.conf.orig
++++ anaconda.conf
+@@ -222 +222 @@
+-luks_version = luks2
++luks_version = luks1
