@@ -15,11 +15,19 @@ RHEL 10 / Oracle Linux 10 Anaconda already supports LUKS1. Its stock configurati
 
 The project does not build an Oracle Linux distribution from source. It remasters a verified Oracle-provided full DVD. The output is a custom derivative and has its own checksum; it is not an Oracle-signed ISO.
 
+## Oracle Linux 10 Update 3 source
+
+The selected source is `OracleLinux-R10-U3-x86_64-dvd.iso` from:
+
+`https://yum.oracle.com/ISOS/OracleLinux/OL10/u3/x86_64/OracleLinux-R10-U3-x86_64-dvd.iso`
+
+Oracle's ISO location does not expose a SHA-256 sidecar or checksum manifest. Before building, download the source over HTTPS, calculate its SHA-256 locally, record that digest in `config/ol10-u3.env`, and commit the pin with the build evidence. This proves repeatability from the recorded byte sequence. It does not substitute for a publisher-provided detached checksum or signature.
+
 ## Build
 
-1. Copy `config/release.env.example` to `config/release.env`.
-2. Pin `SOURCE_ISO_URL`, its Oracle-published SHA-256, filename, and desired output filename.
-3. Install: `curl`, `xorriso`, `squashfs-tools`, `libguestfs-tools`, `file`, `sha256sum`, and `shellcheck`.
+1. Copy `config/ol10-u3.env` to `config/release.env`.
+2. Replace `SOURCE_ISO_SHA256=UNPINNED` with the locally calculated source digest.
+3. Install: `curl`, `xorriso`, `squashfs-tools`, `util-linux` (`mount` and `umount`), `file`, `sha256sum`, `sudo`, and `shellcheck`.
 4. Run:
 
    ```bash
@@ -27,7 +35,7 @@ The project does not build an Oracle Linux distribution from source. It remaster
    make verify
    ```
 
-`make remaster` verifies the original ISO before any extraction, changes only Anaconda's configuration in `images/install.img`, updates that image's `.treeinfo` checksum, and replays the source ISO boot configuration into a hybrid output ISO.
+`make remaster` verifies the original ISO before any extraction, changes only Anaconda's configuration in the direct-SquashFS `images/install.img` runtime used by OL10 U3, updates that image's `.treeinfo` checksum, and replays the source ISO boot configuration into a hybrid output ISO.
 
 ## Required release verification
 
