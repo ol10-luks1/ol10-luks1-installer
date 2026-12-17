@@ -23,6 +23,26 @@ The selected source is `OracleLinux-R10-U3-x86_64-dvd.iso` from:
 
 Oracle's ISO location does not expose a SHA-256 sidecar or checksum manifest. Before building, download the source over HTTPS, calculate its SHA-256 locally, record that digest in `config/ol10-u3.env`, and commit the pin with the build evidence. This proves repeatability from the recorded byte sequence. It does not substitute for a publisher-provided detached checksum or signature.
 
+## Download
+
+Download the custom Oracle Linux 10 Update 3 installer with a LUKS1-default encryption configuration:
+
+[Download `OracleLinux-R10-U3-x86_64-luks1.iso`](https://objectstorage.ap-mumbai-1.oraclecloud.com/p/Hy-_RU4G4GUBYe6WjZvhdzwyM4a4H8DCcTHN9FeLdntIDwA_wnH0qTOSGWFZP3vE/n/bmoevmk64cq7/b/ol10-luks1-releases/o/OracleLinux-R10-U3-x86_64-luks1.iso)
+
+The download link is read-only, scoped to this ISO, and expires on 17 December 2036. It supports resumable downloads.
+
+Verify the downloaded ISO before use:
+
+```bash
+sha256sum OracleLinux-R10-U3-x86_64-luks1.iso
+```
+
+Expected SHA-256:
+
+```text
+2ccf73e3dac3bed1baface9cd7aa10f8a3d1e629277afb6bb156be839c124373
+```
+
 ## Build
 
 1. Copy `config/ol10-u3.env` to `config/release.env`.
