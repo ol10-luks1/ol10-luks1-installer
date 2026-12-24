@@ -4,14 +4,14 @@ A reproducible remaster of a **pinned Oracle Linux 10 x86_64 full DVD** that cha
 
 ## What changes
 
-The only intentional installer-runtime configuration change is:
+The installer runtime sets Anaconda's supported LUKS1 default. Stock OL10 defaults to LUKS2, and its GTK interface has no LUKS-version selector:
 
 ```ini
 [Storage]
 luks_version = luks1
 ```
 
-RHEL 10 / Oracle Linux 10 Anaconda already supports LUKS1. Its stock configuration defaults to LUKS2 and its GTK interface has no LUKS-version selector. This project sets the supported default while retaining the normal graphical encryption workflow.
+The media's Core package group also installs laptop Wi-Fi support. Oracle Linux 10 leaves `kernel-uek-modules-wireless`, `NetworkManager-wifi`, and the Intel `iwl*-firmware` packages out of Core. Every environment installs Core, so without those packages the installed system has no wireless device and no network connection to download them. The packages are already on the full DVD. The remaster marks them mandatory in Core for BaseOS and AppStream. A Broadcom card that needs the proprietary `wl` driver needs a package from outside the Oracle media.
 
 The project does not build an Oracle Linux distribution from source. It remasters a verified Oracle-provided full DVD. The output is a custom derivative and has its own checksum; it is not an Oracle-signed ISO.
 
@@ -47,7 +47,7 @@ Expected SHA-256:
 
 1. Copy `config/ol10-u3.env` to `config/release.env`.
 2. Replace `SOURCE_ISO_SHA256=UNPINNED` with the locally calculated source digest.
-3. Install: `curl`, `xorriso`, `squashfs-tools`, `util-linux` (`mount` and `umount`), `file`, `sha256sum`, `sudo`, and `shellcheck`.
+3. Install: `curl`, `xorriso`, `squashfs-tools`, `util-linux` (`mount` and `umount`), `file`, `sha256sum`, `sudo`, `shellcheck`, `python3`, and `zstd`.
 4. Run:
 
    ```bash
@@ -55,7 +55,7 @@ Expected SHA-256:
    make verify
    ```
 
-`make remaster` verifies the original ISO before any extraction, changes only Anaconda's configuration in the direct-SquashFS `images/install.img` runtime used by OL10 U3, updates that image's `.treeinfo` checksum, and replays the source ISO boot configuration into a hybrid output ISO.
+`make remaster` verifies the original ISO before any extraction, changes Anaconda's configuration in the direct-SquashFS `images/install.img` runtime used by OL10 U3, marks the Wi-Fi packages mandatory in the Core comps group, updates that image's `.treeinfo` checksum and the comps checksums in `repomd.xml`, and replays the source ISO boot configuration into a hybrid output ISO.
 
 ## Required release verification
 

@@ -10,5 +10,13 @@ build/*
 # Local configuration
 config/release.env
 
+# Agent handoff notes (do not commit)
+CONTINUITY.md
+.continuity*
+
 # Test output
 artifacts/
+
+# Python
+__pycache__/
+*.pyc

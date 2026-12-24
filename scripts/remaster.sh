@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 source "$(dirname "$0")/common.sh"
 load_config
-for cmd in xorriso sha256sum awk sed sudo; do require_command "$cmd"; done
+for cmd in xorriso sha256sum awk sed sudo python3; do require_command "$cmd"; done
 
 source_iso=$(source_iso_path)
 tree=$(iso_tree_path)
@@ -15,6 +15,10 @@ sudo rm -rf "$tree"
 sudo mkdir -p "$tree"
 sudo xorriso -osirrox on -indev "$source_iso" -extract / "$tree"
 sudo chown -R "$(id -u):$(id -g)" "$tree"
+# Core is installed for every environment. Oracle Linux 10 leaves the UEK
+# wireless modules and Intel firmware out of that group, so a laptop install
+# has no Wi-Fi and no network to fetch the packages afterwards.
+python3 "$(dirname "$0")/patch-wifi-comps.py" "$tree"
 
 original="$tree/$INSTALL_IMAGE_PATH"
 [[ -f "$original" ]] || { echo "Missing installer image at $INSTALL_IMAGE_PATH" >&2; exit 1; }
