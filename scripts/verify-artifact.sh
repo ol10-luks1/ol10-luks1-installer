@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 source "$(dirname "$0")/common.sh"
 load_config
-for cmd in xorriso unsquashfs grep sha256sum sudo; do require_command "$cmd"; done
+for cmd in xorriso unsquashfs grep sha256sum sudo python3; do require_command "$cmd"; done
 
 iso=${1:-"$BUILD_DIR/$OUTPUT_ISO_FILENAME"}
 [[ -f "$iso" && -f "$iso.sha256" ]] || { echo "Missing ISO or checksum sidecar: $iso" >&2; exit 1; }
@@ -19,4 +19,5 @@ trap 'sudo rm -rf "$work"' EXIT
 xorriso -osirrox on -indev "$iso" -extract "/$INSTALL_IMAGE_PATH" "$work/install.img"
 sudo unsquashfs -quiet -d "$work/squashfs" "$work/install.img"
 sudo grep -qx 'luks_version = luks1' "$work/squashfs/etc/anaconda/anaconda.conf"
+python3 "$(dirname "$0")/patch-wifi-comps.py" --verify-iso "$iso"
 printf 'Verified boot metadata and LUKS1-default Anaconda configuration in %s\n' "$iso"

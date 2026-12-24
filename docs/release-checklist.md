@@ -9,5 +9,6 @@
 - [ ] Complete an encrypted installation with `tests/ks-default-luks1.cfg` and one through the graphical path.
 - [ ] Run `cryptsetup luksDump` in both installed guests and archive proof that each reports `Version: 1`.
 - [ ] Confirm encrypted root unlocks after reboot and confirm an unencrypted install still succeeds.
+- [ ] On an installed system with no extra repositories, confirm `rpm -q NetworkManager-wifi kernel-uek-modules-wireless iwl7260-firmware iwlax2xx-firmware` succeeds.
 - [ ] Publish the ISO, checksum, manifest, QEMU/Anaconda logs, and support statement to approved artifact storage.
 - [ ] Clearly mark the release as custom media based on the recorded Oracle Linux source DVD.
