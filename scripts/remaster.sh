@@ -15,6 +15,9 @@ sudo rm -rf "$tree"
 sudo mkdir -p "$tree"
 sudo xorriso -osirrox on -indev "$source_iso" -extract / "$tree"
 sudo chown -R "$(id -u):$(id -g)" "$tree"
+# ISO9660 extraction restores read-only modes. The comps rewrite replaces
+# files under repodata and rewrites repomd.xml.
+chmod -R u+w "$tree"
 # Core is installed for every environment. Oracle Linux 10 leaves the UEK
 # wireless modules and Intel firmware out of that group, so a laptop install
 # has no Wi-Fi and no network to fetch the packages afterwards.

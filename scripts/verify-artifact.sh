@@ -17,7 +17,9 @@ grep -q 'El Torito boot img :.*UEFI' <<<"$el_torito" || {
 work=$(mktemp -d "${TMPDIR:-/tmp}/ol10-luks1-verify.XXXXXX")
 trap 'sudo rm -rf "$work"' EXIT
 xorriso -osirrox on -indev "$iso" -extract "/$INSTALL_IMAGE_PATH" "$work/install.img"
-sudo unsquashfs -quiet -d "$work/squashfs" "$work/install.img"
+# The host policy rejects the installer image's SELinux labels. Verification
+# only needs the Anaconda config file, so do not apply those labels.
+sudo unsquashfs -quiet -d "$work/squashfs" -xattrs-exclude '^security\.selinux$' "$work/install.img"
 sudo grep -qx 'luks_version = luks1' "$work/squashfs/etc/anaconda/anaconda.conf"
 python3 "$(dirname "$0")/patch-wifi-comps.py" --verify-iso "$iso"
 printf 'Verified boot metadata and LUKS1-default Anaconda configuration in %s\n' "$iso"

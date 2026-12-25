@@ -40,7 +40,7 @@ sha256sum OracleLinux-R10-U3-x86_64-luks1.iso
 Expected SHA-256:
 
 ```text
-2ccf73e3dac3bed1baface9cd7aa10f8a3d1e629277afb6bb156be839c124373
+cd8d2a6b5001b508dbdc20eac1db0ad732d17c6a9c7c1c4cf631a022d6ba2816
 ```
 
 ## Build
